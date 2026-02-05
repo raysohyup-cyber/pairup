@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PairUp - 기억 매칭 게임</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="floating-emoji">🎮</div>
+        <div class="floating-emoji">🎯</div>
+        <div class="floating-emoji">⭐</div>
+        <div class="floating-emoji">🏆</div>
+        <div class="floating-emoji">💎</div>
+        <div class="floating-emoji">🎪</div>
+    </div>
+
+    <!-- 메인 메뉴 화면 -->
+    <div class="screen main-menu-screen active" id="mainMenuScreen">
+        <div class="container menu-container">
+            <header class="main-header">
+                <div class="logo-container">
+                    <div class="logo-icon">🧩</div>
+                    <h1>PairUp</h1>
+                </div>
+                <p class="subtitle">기억력 매칭 게임</p>
+                <div class="language-selector">
+                    <button class="lang-btn active" data-lang="ko">🇰🇷</button>
+                    <button class="lang-btn" data-lang="en">🇺🇸</button>
+                    <button class="lang-btn" data-lang="ja">🇯🇵</button>
+                    <button class="lang-btn" data-lang="zh">🇨🇳</button>
+                </div>
+            </header>
+
+            <div class="menu-buttons">
+                <button class="menu-btn classic-btn" data-mode="classic">
+                    <span class="menu-icon">🎮</span>
+                    <span class="menu-text">클래식 모드</span>
+                    <span class="menu-desc">테마와 난이도를 선택하여 플레이</span>
+                </button>
+                <button class="menu-btn endless-btn" data-mode="endless">
+                    <span class="menu-icon">🔥</span>
+                    <span class="menu-text">엔드리스 모드</span>
+                    <span class="menu-desc">라운드를 클리어하며 점수를 쌓아가세요</span>
+                </button>
+                <button class="menu-btn collection-btn" data-mode="collection">
+                    <span class="menu-icon">🎁</span>
+                    <span class="menu-text">컬렉션</span>
+                    <span class="menu-desc">수집한 이모지를 확인하세요</span>
+                </button>
+                <button class="menu-btn continue-btn" id="continueBtn" style="display: none;">
+                    <span class="menu-icon">▶️</span>
+                    <span class="menu-text">이어하기</span>
+                    <span class="menu-desc">저장된 게임을 불러옵니다</span>
+                </button>
+            </div>
+
+            <div class="menu-footer">
+                <button class="footer-small-btn" id="menuLeaderboard">🏆 리더보드</button>
+                <button class="footer-small-btn" id="menuHowToPlay">❓ 플레이 방법</button>
+                <button class="footer-small-btn" id="menuSettings">⚙️ 설정</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 클래식 모드 설정 화면 -->
+    <div class="screen classic-setup-screen" id="classicSetupScreen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="back-btn" id="classicBackBtn">← 뒤로</button>
+                <h2>🎮 클래식 모드</h2>
+            </div>
+
+            <div class="setup-content">
+                <div class="setup-group">
+                    <label>테마 선택</label>
+                    <div class="option-cards">
+                        <button class="option-card active" data-theme="animals">
+                            <span class="option-icon">🐶</span>
+                            <span class="option-name">동물</span>
+                        </button>
+                        <button class="option-card" data-theme="emoji">
+                            <span class="option-icon">😊</span>
+                            <span class="option-name">이모지</span>
+                        </button>
+                        <button class="option-card" data-theme="flags">
+                            <span class="option-icon">🏁</span>
+                            <span class="option-name">깃발</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="setup-group">
+                    <label>난이도 선택</label>
+                    <div class="option-cards">
+                        <button class="option-card difficulty active" data-size="4">
+                            <span class="option-icon">⭐</span>
+                            <span class="option-name">쉬움</span>
+                            <span class="option-sub">4×4 (8쌍)</span>
+                        </button>
+                        <button class="option-card difficulty" data-size="6">
+                            <span class="option-icon">⭐⭐</span>
+                            <span class="option-name">보통</span>
+                            <span class="option-sub">6×6 (18쌍)</span>
+                        </button>
+                        <button class="option-card difficulty" data-size="8">
+                            <span class="option-icon">⭐⭐⭐</span>
+                            <span class="option-name">어려움</span>
+                            <span class="option-sub">8×8 (32쌍)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button class="big-start-btn" id="startClassicBtn">
+                    <span class="btn-icon">🚀</span>
+                    <span>게임 시작!</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 엔드리스 모드 설정 화면 -->
+    <div class="screen endless-setup-screen" id="endlessSetupScreen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="back-btn" id="endlessBackBtn">← 뒤로</button>
+                <h2>🔥 엔드리스 모드</h2>
+            </div>
+
+            <div class="endless-info-panel">
+                <div class="info-box">
+                    <h3>게임 방식</h3>
+                    <ul>
+                        <li>🎯 라운드를 클리어할수록 점수 상승</li>
+                        <li>⚡ 연속 매칭으로 콤보 배율 증가 (최대 x5)</li>
+                        <li>📈 3라운드마다 난이도 자동 상승</li>
+                        <li>🎁 매 라운드 새로운 이모지 해제</li>
+                    </ul>
+                </div>
+                <div class="high-score-box">
+                    <span class="hs-label">최고 라운드</span>
+                    <span class="hs-value" id="endlessHighRound">-</span>
+                    <span class="hs-label">최고 점수</span>
+                    <span class="hs-value" id="endlessHighScore">-</span>
+                </div>
+            </div>
+
+            <button class="big-start-btn endless" id="startEndlessBtn">
+                <span class="btn-icon">🔥</span>
+                <span>도전 시작!</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 컬렉션 화면 -->
+    <div class="screen collection-screen" id="collectionScreen">
+        <div class="container">
+            <div class="screen-header">
+                <button class="back-btn" id="collectionBackBtn">← 뒤로</button>
+                <h2>🎁 이모지 컬렉션</h2>
+            </div>
+
+            <div class="collection-stats">
+                <div class="collection-progress-box">
+                    <span class="progress-text"><span id="unlockedCount">0</span> / <span id="totalEmojis">50</span> 수집됨</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="collectionProgress"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="collection-grid" id="collectionGrid"></div>
+        </div>
+    </div>
+
+    <!-- 로딩 화면 -->
+    <div class="screen loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner-icon">🧩</div>
+            </div>
+            <h2>게임 준비 중...</h2>
+            <div class="loading-bar">
+                <div class="loading-fill" id="loadingFill"></div>
+            </div>
+            <div class="tmi-box">
+                <span class="tmi-label">💡 알고 계셨나요?</span>
+                <p class="tmi-text" id="tmiText">기억력 게임은 뇌 건강에 도움이 됩니다!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 게임 화면 -->
+    <div class="screen game-screen" id="gameScreen">
+        <div class="game-container">
+            <div class="game-top-bar">
+                <div class="game-info-bar">
+                    <div class="game-stat">
+                        <span class="stat-icon">🎯</span>
+                        <span class="stat-label">움직임</span>
+                        <span class="stat-value" id="moves">0</span>
+                    </div>
+                    <div class="game-stat">
+                        <span class="stat-icon">⏱️</span>
+                        <span class="stat-label">시간</span>
+                        <span class="stat-value" id="timer">0:00</span>
+                    </div>
+                    <div class="game-stat">
+                        <span class="stat-icon">💡</span>
+                        <span class="stat-label">힌트</span>
+                        <span class="stat-value" id="hints">3</span>
+                    </div>
+                    <div class="game-stat endless-stat" id="roundStat" style="display: none;">
+                        <span class="stat-icon">🔥</span>
+                        <span class="stat-label">라운드</span>
+                        <span class="stat-value" id="currentRound">1</span>
+                    </div>
+                    <div class="game-stat endless-stat" id="scoreStat" style="display: none;">
+                        <span class="stat-icon">⭐</span>
+                        <span class="stat-label">점수</span>
+                        <span class="stat-value" id="totalScore">0</span>
+                    </div>
+                    <div class="game-stat endless-stat" id="comboStat" style="display: none;">
+                        <span class="stat-icon">⚡</span>
+                        <span class="stat-label">콤보</span>
+                        <span class="stat-value" id="combo">x1</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-board" id="gameBoard"></div>
+
+            <div class="game-bottom-bar">
+                <button class="game-action-btn" id="hintBtn">
+                    <span>💡</span>
+                    <span>힌트</span>
+                </button>
+                <button class="game-action-btn" id="pauseBtn">
+                    <span>⏸️</span>
+                    <span>일시정지</span>
+                </button>
+                <button class="game-action-btn exit-btn" id="exitBtn">
+                    <span>🚪</span>
+                    <span>나가기</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 일시정지 모달 -->
+    <div class="modal pause-modal" id="pauseModal">
+        <div class="modal-content pause-content">
+            <h2>⏸️ 일시정지</h2>
+            <div class="pause-stats">
+                <p>경과 시간: <span id="pauseTime">0:00</span></p>
+                <p>움직임: <span id="pauseMoves">0</span></p>
+            </div>
+            <div class="pause-buttons">
+                <button class="pause-btn resume" id="resumeBtn">▶️ 계속하기</button>
+                <button class="pause-btn save" id="saveBtn">💾 저장하기</button>
+                <button class="pause-btn quit" id="quitBtn">🏠 메인으로</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 라운드 클리어 모달 -->
+    <div class="modal round-modal" id="roundModal">
+        <div class="modal-content round-content">
+            <div class="confetti-container"></div>
+            <h2>🎉 라운드 클리어!</h2>
+            <div class="round-rewards">
+                <div class="reward-row">
+                    <span>기본 점수</span>
+                    <span class="reward-val" id="roundBaseScore">0</span>
+                </div>
+                <div class="reward-row">
+                    <span>시간 보너스</span>
+                    <span class="reward-val" id="roundTimeBonus">0</span>
+                </div>
+                <div class="reward-row">
+                    <span>콤보 보너스</span>
+                    <span class="reward-val" id="roundComboBonus">0</span>
+                </div>
+                <div class="reward-row total">
+                    <span>획득 점수</span>
+                    <span class="reward-val" id="roundTotalScore">0</span>
+                </div>
+                <div class="unlock-section" id="unlockSection" style="display: none;">
+                    <span class="unlock-label">🎁 새 이모지 해제!</span>
+                    <span class="unlock-emoji" id="unlockedEmoji">🎮</span>
+                </div>
+            </div>
+            <button class="next-btn" id="nextRoundBtn">다음 라운드 →</button>
+        </div>
+    </div>
+
+    <!-- 게임 완료 모달 -->
+    <div class="modal complete-modal" id="completeModal">
+        <div class="modal-content complete-content">
+            <h2>🏆 게임 완료!</h2>
+            <div class="complete-stats">
+                <div class="complete-row">
+                    <span>⏱️ 시간</span>
+                    <span id="finalTime">0:00</span>
+                </div>
+                <div class="complete-row">
+                    <span>🎯 움직임</span>
+                    <span id="finalMoves">0</span>
+                </div>
+                <div class="complete-row">
+                    <span>⭐ 최종 점수</span>
+                    <span id="finalScore">0</span>
+                </div>
+                <div class="unlock-section" id="completeUnlockSection" style="display: none;">
+                    <span class="unlock-label">🎁 새 이모지 해제!</span>
+                    <span class="unlock-emoji" id="completeUnlockedEmoji">🎮</span>
+                </div>
+            </div>
+            <div class="complete-buttons">
+                <button class="complete-btn primary" id="playAgainBtn">🔄 다시 하기</button>
+                <button class="complete-btn" id="submitScoreBtn">📝 점수 등록</button>
+                <button class="complete-btn" id="backToMenuBtn">🏠 메인으로</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 일반 모달 -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <audio id="flipSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYmNkZWZnZ+ho6WnqautsbO1t7m7vb/BxMbIyszO0NLU1tjZ29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/v7+/v79/fz7+vn49/b19PPy8fDv7u3s6+rp6Ofm5eTj4uHg397d3Nva2djW1NLQzs7Lx8bEwsC+vLq4trSysa+uraqqp6WjoZ+dmZeVk5CPjYuJhoSCgH58e3l3dXNxb21sa2poZ2ZlZGNiYWBfX15dXFxbWllYWFdWVlVUU1NSUVBPTk1MREU+PT08Ozo5ODc2NTQzMjEwLy4tLSonJiYlJCMiISAfHh0dHBsbGhkYGBcWFhUUFBMSEhEQEA8PDg4NDAwLCwoKCQgIBwcGBgUFBAQDAwICAgEBAQAAAAAAAAAAAAAAAAEBAQICAwMEBAUFBgYHBwgICQoKCwsMDA0ODg8PDxAREhITFBQVFhYXGBgZGhobGxwdHR4fICEiIyQlJiYnKSstLi8wMTIzNDU2Nzg5Ojs8PT4/REVMTU5PUFJTVFVWVldYWFlaW1xdXl9gYWJjZGVmZ2hqamssbW9xc3V3eXt8foCCgoaIioyOkJKTlZeZm52foaOlp6qsrq+ysbS2uLq8vsDBxMbIyszO0NLU1tbZ2tvc3d7g4OLj5OXm5+jp6urr7O3u7/Dx8vP09fb3+Pn6+/z9/v7+/v79/fz7+vn49/b19PPy8fDv7u3s6+rp6Ofm5eTj4eDg3t3c29rY19bV1NLQzs7Lx8bEwsC+vLq4trSysa+uraqqp6WjoZ+dmZeVk5CPjYuJhoSCgH58e3l3dXNxb21sa2poZ2ZlZGNiYWBfX15dXFxbWllYWFdWVlVUU1NSUVBPTk1MREV+PT08Ozo5ODc2NTQzMjEwLy4tLSknJiYlJCMiISAfHh0dHBsbGhkYGBcWFhUUFBMSEhEQEA8PDg4NDAwLCwoKCQgIBwcGBgUFBAQDAwICAgEBAQ==" type="audio/wav">
+    </audio>
+    <audio id="matchSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACAhImNkZWZnZ+ho6WprbGzt7m7vb/DxcnLzdHT1dfb3d/h4+Xn6evt7/Hz9fj6/P7+/v39+/n39fPx7+3r6efl4+Hf3dvZ19XTz83Lx8XDv727uLSyr6unpaKgnZuXlZKOjImGg4B8eXZzb2xpZmRhXltYVlNQTUpHREE+OzgzMS4rKCUiHx0aFhMPDAkFAgAAAAABBAYJDBATFhkaHSAjJiksLzIzODs+QURHSk1QVFZYW1xgY2dpbG9yc3l7gIKFiIuOkJOWmJueoaSnqq2wss+2ubzAwcbIysvQ0dPV19nd4OLk5ujs7u/x8vT29/n7/P3+/v39/Pr5+Pb08vDu7Orp5+Xj4d/d29nX1dPRz83Jx8TBvry5tbOwr6umnqCdn5iWk5CMineCf3x5dXJua2hmY2BdWlZTS01KR0RBPTo3NDEuKygkIR8cGRYTEA4LCAYDAAAAAAEDBgkMDxIVGBseISQnKi0wMzU4Ojs+QERGSktOUFNWWVteYGNmaGtyc3Z5fH+ChYeKjY+SlpeampyfoaOnqKutsMO0t7m7vsDCxMbIyszO0NLV19nb3N7g4uTm6Ort7vDy9Pb3+fr7/P3+/v7+/fz7+fj29PPx8O7s6uno5uTi4N7c2tjW1dLS0MzKx8XDwb+9uraxr62rqaamno2blJSQjYqHhIB9endzb2xpZmNgXVlWU1BNSkdEQT46Nyk2Mi8sKSYjIB0aFhMQDgkHBAIAAAAAAgQGCQsMDxIUFxkaHCAiJScqLS8xNDY4Ojs9QEJESE1QUlVXWV1gYmVnaXJ0dnh7fYCChIaJi42PkZOVl5manJ6gpKanqayusLKztba4u729v8HCxMbIycrMztDR0tTW2Nna29ze3+Hj5OXm6Oru7/Dx8vP09fb3+Pn6+/z9/v7+/v39/Pr59/b08/Hv7u3r6ejn5eTi4eDe3drZ2NbU09DPzcvJx8XDwb+9u7m3tbSxsK6rqqimoaWdnJqYlpOSkJCMioeEgn99enp3dHFvbGpnZGFfXFlXVFFOTEtIRUNAPS89Ozo4NTMxLy0qKScmJSQhHx4cGxkYFxcVExMREA4NDQwKCQkICAYGBAQDAgEBAQEAAAAAAAAAAAABAgIDBAYGBwgJCwwNDg8RExQVFxkaHB0fISQnKSorLzE0NTc5Ozw+QEJEBklLTU5QUVNVV1laXF5gYWRmaGprc3R2eHp8foCBg4WGiIqMjY+RkpSWl5manJ2foCKlpqirra6wsbO0tri5u7y9v8DCw8XGx8nKy8zNzs/R0tPU1dbY2drb3d7f4OHi4+Tl5ufo6erq6+zt7u/w8PLz9PX29/j5+vv8/f7+/v7+/f38+/r5+Pb19PL08O/u7Ozq6ejn5uTj4uDf3t3b2dnY1tXUztPR0M7NzcvKyMfFxMLBv726uri2tbOysa+urKuqp6alo6Kgn52cmpman5iXlZOSkZCOjYuKiIeFg4KAfn18env5eXd2dXNycG9ta2topqRjYmBfXVxaWVhWVVNSUE9NTEtJSEZFQ0JAQD49Ozs5ODY1NDMyMC8uLCopKCcmJSQjIiEgHx4dHBsZGRcXFhQTEhEPDg0MCgkHBgUEAwIBAQAAAAA=" type="audio/wav">
+    </audio>
+    <audio id="winSound" preload="auto">
+        <source src="data:audio/wav;base64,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" type="audio/wav">
+    </audio>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
